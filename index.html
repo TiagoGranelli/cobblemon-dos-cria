@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cobblemon dos Cria — Modpack &amp; Guia</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171e26;
+      --surface-2: #1e2732;
+      --border: #2a3644;
+      --text: #eef2f6;
+      --muted: #9aa7b8;
+      --accent: #1bd96a;
+      --accent-dark: #139f4d;
+      --gold: #f5c451;
+      --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      line-height: 1.15;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #07190e;
+    }
+    .btn-primary:hover { background: #27e876; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); }
+    .ip-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ip-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+    }
+    .ip-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1rem;
+      color: var(--gold);
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(27, 217, 106, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #07190e;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    details {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    details p, details ul {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+    }
+    kbd, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .feat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.93rem;
+    }
+    .feat strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .feat span { color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">v1.0.0 &bull; Minecraft 1.21.1 Fabric</span>
+      <h1>Cobblemon dos Cria</h1>
+      <p class="lead">
+        Modpack oficial já configurado em Português (BR), com atalhos arrumados, Voice Chat por proximidade, Battle Tower, Team Preview nas Ranqueadas e IP já salvo no Multiplayer.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/TiagoGranelli/cobblemon-dos-cria/releases/latest/download/Cobblemon-dos-Cria.mrpack" download>
+          Baixar Modpack (.mrpack)
+        </a>
+        <a class="btn btn-secondary" href="https://modrinth.com/app" target="_blank" rel="noopener">
+          Baixar Modrinth App
+        </a>
+      </div>
+
+      <div class="ip-box">
+        <div>
+          <span class="ip-label">IP do Servidor (já vem salvo na lista do Multiplayer)</span>
+          <span class="ip-code" id="server-ip">br-ultra-6.enxadahost.com:10091</span>
+        </div>
+        <button class="copy-btn" type="button" id="copy-ip-btn">Copiar IP</button>
+      </div>
+
+      <div class="note">
+        <strong>Auto-Update ativado (AutoModpack):</strong> instalou o <code>.mrpack</code> uma única vez, qualquer mod novo, tradução ou ajuste futuro baixa automaticamente quando você entrar no servidor!
+      </div>
+    </header>
+
+    <section>
+      <h2>Como instalar em 2 minutos (só arrastar pro Modrinth)</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Baixe o Modpack</h3>
+          <p>Clique no botão verde acima para baixar o arquivo <code>Cobblemon-dos-Cria.mrpack</code> no seu PC.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Abra o Modrinth App</h3>
+          <p>Instale o <strong>Modrinth App</strong> (botão ao lado) e entre com sua conta Microsoft do Minecraft.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Arraste o arquivo</h3>
+          <p>Pegue o arquivo <code>Cobblemon-dos-Cria.mrpack</code> da pasta Downloads e <strong>arraste direto para dentro da janela do Modrinth App</strong> (ele cria a instância sozinho).</p>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <h3>Coloque 6 GB de RAM</h3>
+          <p>Nas configurações da instância, deixe <code>6144 MB</code> (6 GB) de RAM (mín. 4 GB), clique em <strong>Play</strong> e entre no servidor salvo em Multijogador.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Não tem conta original? (Como usar no Prism Launcher ou SKLauncher)</summary>
+        <ul>
+          <li>O servidor usa <code>online-mode=false</code> com senha dentro do jogo (<code>/register</code> e <code>/login</code>), então amigos sem conta original também jogam normalmente.</li>
+          <li><strong>No Prism Launcher (recomendado):</strong> clique em <em>Adicionar Instância</em> &rarr; <em>Importar</em> &rarr; escolha o <code>Cobblemon-dos-Cria.mrpack</code> (ou só arraste o arquivo pra janela do Prism).</li>
+          <li><strong>No SKLauncher:</strong> baixe o mesmo <code>Cobblemon-dos-Cria.mrpack</code> e importe via gerenciador de modpacks/instância Fabric <code>1.21.1</code> (Loader <code>0.19.5</code>), alocando 6 GB de RAM.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section>
+      <h2>O que tem no servidor</h2>
+      <div class="features">
+        <div class="feat">
+          <strong>100% Pokémon, Todas as Gerações</strong>
+          <span>Mobs vanilla e fome desativados, com iniciais de todas as gerações liberados e mega evoluções (inclusive várias Megas por batalha).</span>
+        </div>
+        <div class="feat">
+          <strong>Ginásios, Ligas &amp; Battle Tower</strong>
+          <span>Rotas de Kanto, Johto, Hoenn e Sinnoh + Battle Tower solo/co-op com loja de BP + Liga Ranqueada com Team Preview.</span>
+        </div>
+        <div class="feat">
+          <strong>Economia Viva &amp; Trocas</strong>
+          <span>Mercado <code>/gts</code>, <code>/wt</code> (Wonder Trade com Masuda 4x no breeding), lojas de jogadores e fazendas <code>PastureLoot</code>.</span>
+        </div>
+        <div class="feat">
+          <strong>Eventos, Raids &amp; Voice Chat</strong>
+          <span>Caçadas rotativas <code>/hunt</code>, Mass Outbreaks, Raid Dens Tier 1–7, Shiny Weekends e voz por proximidade no jogo.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section>
+        <h2>Atalhos de Teclado Padrão</h2>
+        <table>
+          <thead>
+            <tr><th>Tecla</th><th>Ação</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>R</kbd></td><td>Soltar / recolher Pokémon da equipe</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Abrir Sumário do Pokémon selecionado</td></tr>
+            <tr><td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Trocar slot ativo na equipe</td></tr>
+            <tr><td><kbd>G</kbd></td><td>Iniciar batalha (Fight or Flight)</td></tr>
+            <tr><td><kbd>P</kbd> / <kbd>V</kbd></td><td>Abrir PC portátil / Desmontar</td></tr>
+            <tr><td><kbd>M</kbd> / <kbd>N</kbd></td><td>Mapa Mundial / Waypoints</td></tr>
+            <tr><td><kbd>X</kbd> / <kbd>Z</kbd></td><td>Ampliar Minimapa / Zoom</td></tr>
+            <tr><td><kbd>B</kbd></td><td>Abrir Mochila (Sophisticated Backpacks)</td></tr>
+            <tr><td><kbd>O</kbd></td><td>Configurações do Voice Chat</td></tr>
+            <tr><td><kbd>U</kbd> / <kbd>Caps Lock</kbd></td><td>Mutar microfone / Push-to-Talk</td></tr>
+            <tr><td><kbd>F6</kbd> / <kbd>F7</kbd></td><td>Aceitar / Recusar convite de Raid Den</td></tr>
+            <tr><td><kbd>K</kbd> / <kbd>L</kbd></td><td>Ativar Shaders / Tela de Conquistas (Quests)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Comandos Úteis no Chat</h2>
+        <table>
+          <thead>
+            <tr><th>Comando</th><th>O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/register &lt;senha&gt; &lt;senha&gt;</code></td><td>Cria sua senha no 1&ordm; acesso (depois use <code>/login &lt;senha&gt;</code>)</td></tr>
+            <tr><td><code>/hunt</code></td><td>Vê os 5 Pokémon da Caçada Global rotativa</td></tr>
+            <tr><td><code>/gts</code></td><td>Mercado global de Pokémon e itens entre players</td></tr>
+            <tr><td><code>/wt</code></td><td>Wonder Trade: troque um Pokémon por outro aleatório</td></tr>
+            <tr><td><code>/rank</code></td><td>Menu das batalhas Ranqueadas e placar da temporada</td></tr>
+            <tr><td><code>/dex rewards</code></td><td>Resgata prêmios por progresso na Pokédex, Shiny e Lendas</td></tr>
+            <tr><td><code>/outbreak info</code></td><td>Mostra detalhes do Mass Outbreak ativo ou próximo</td></tr>
+            <tr><td><code>/flan menu</code></td><td>Gerencia seu terreno protegido (ou marque com Enxada Dourada)</td></tr>
+            <tr><td><code>/sethome &lt;nome&gt;</code> / <code>/home</code></td><td>Salva e teleporta para até 3 casas</td></tr>
+            <tr><td><code>/tpa &lt;nick&gt;</code> / <code>/back</code></td><td>Pede teleporte para amigo / volta ao ponto anterior</td></tr>
+            <tr><td><code>/rtp</code></td><td>Teleporta para um bioma aleatório no mapa (24k &times; 24k)</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <footer>
+      Cobblemon dos Cria &bull; Baseado em COBBLEVERSE 1.8.1 (Fabric 1.21.1)
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById("copy-ip-btn");
+    const ipText = document.getElementById("server-ip").textContent.trim();
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(ipText);
+        copyBtn.textContent = "IP copiado!";
+        setTimeout(() => { copyBtn.textContent = "Copiar IP"; }, 2000);
+      } catch {
+        window.prompt("Copie o IP do servidor:", ipText);
+      }
+    });
+  </script>
+</body>
+</html>

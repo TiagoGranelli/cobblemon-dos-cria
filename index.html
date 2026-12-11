@@ -2,7 +2,7 @@
 <html lang="pt-BR" id="top">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cobblemon dos Cria — Modpack &amp; Guia Oficial</title>
   <meta
     name="description"
@@ -19,6 +19,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" as="image" type="image/avif" href="assets/hero-bg.avif" />
+  <noscript><style>.hero-video{opacity:1}</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -57,7 +58,10 @@
 
     *, *::before, *::after { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
@@ -75,6 +79,8 @@
 
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
+    button, a, summary { touch-action: manipulation; }
+    section[id], div[id] { scroll-margin-top: 76px; }
 
     .container {
       width: 100%;
@@ -88,6 +94,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
       background: rgba(11, 17, 26, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -101,7 +108,7 @@
       justify-content: space-between;
       gap: 16px;
       min-height: 68px;
-      padding: 8px 0;
+      padding-block: 8px;
     }
 
     .brand {
@@ -192,8 +199,6 @@
       transition: color 140ms ease-out;
     }
 
-    .nav-links a:hover { color: var(--gold); }
-
     .nav-actions {
       display: flex;
       flex-direction: column;
@@ -221,13 +226,54 @@
       transition: transform 120ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
     }
 
-    .btn-hud-mini:hover { border-color: var(--gold); color: var(--gold); }
     .btn-hud-mini:active { transform: translateY(2px); border-bottom-width: 1px; }
 
     .nav-ip-hint {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       color: var(--muted);
+    }
+
+    /* Barra rápida para tablet/mobile */
+    .quick-jump {
+      display: none;
+      background: rgba(15, 23, 35, 0.95);
+      border-bottom: 1px solid rgba(44, 64, 91, 0.7);
+      padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+      gap: 6px;
+      justify-content: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-jump::-webkit-scrollbar { display: none; }
+
+    .quick-jump a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #172334;
+      border: 1px solid var(--border);
+      color: #d6e4f5;
+      font-family: var(--font-hud);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      flex: 1 1 auto;
+      max-width: 160px;
+      transition: border-color 140ms ease-out, color 140ms ease-out, transform 110ms ease-out;
+    }
+
+    .quick-jump a:active {
+      transform: scale(0.97);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     /* ================= HERO ================= */
@@ -249,11 +295,25 @@
       z-index: -2;
     }
 
-    .hero-bg img {
+    .hero-bg picture,
+    .hero-bg img,
+    .hero-video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 72%;
+    }
+
+    .hero-video {
+      opacity: 0;
+      transition: opacity 280ms ease-out;
+      pointer-events: none;
+    }
+
+    .hero-video.is-ready {
+      opacity: 1;
     }
 
     .hero::after {
@@ -267,7 +327,7 @@
     }
 
     .hero-inner {
-      padding: 46px 0 54px;
+      padding-block: 46px 54px;
     }
 
     .hero-content {
@@ -350,7 +410,6 @@
       box-shadow: 0 10px 24px rgba(27, 217, 106, 0.25);
     }
 
-    .btn-emerald:hover { filter: brightness(1.06); }
     .btn-emerald:active { border-bottom-width: 2px; }
 
     .btn-size-tag {
@@ -371,7 +430,6 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .btn-steel:hover { border-color: #6a8fbe; filter: brightness(1.08); }
     .btn-steel:active { border-bottom-width: 2px; }
 
     /* Pokedex IP Console Bar */
@@ -424,7 +482,6 @@
       border-radius: var(--radius-sm);
     }
 
-    .btn-gold:hover { filter: brightness(1.06); }
     .btn-gold:active { border-bottom-width: 1px; transform: translateY(3px); }
 
     .auto-update-pill {
@@ -472,45 +529,50 @@
       font-size: 0.98rem;
     }
 
-    /* Banner with Crest overlapping */
+    /* Banner sprite Missão de Instalação */
     .quest-header {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
-    .quest-crest {
-      width: 92px;
-      height: 92px;
-      margin-bottom: -18px;
+    .quest-banner {
       position: relative;
-      z-index: 2;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
-    }
-
-    .quest-ribbon {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 38px 12px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #1d2d42 0%, #121c2b 100%);
-      border: 2px solid var(--gold);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      width: min(760px, 100%);
       margin-bottom: 10px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
     }
 
-    .quest-ribbon h2 {
+    .quest-banner-art {
+      display: block;
+      width: 100%;
+    }
+
+    .quest-banner-art img {
+      width: 100%;
+      height: auto;
+    }
+
+    .quest-banner h2 {
+      position: absolute;
+      left: 11.5%;
+      right: 11.5%;
+      top: 42%;
+      bottom: 9%;
       margin: 0;
+      padding: 0 8px;
+      display: grid;
+      place-items: center;
       font-family: var(--font-hud);
-      font-size: clamp(1.22rem, 2.8vw, 1.75rem);
+      font-size: clamp(0.74rem, 2.35vw, 1.48rem);
+      line-height: 1.15;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
     /* ================= QUEST STEPS (01-04) ================= */
@@ -525,7 +587,7 @@
     .quest-track::before {
       content: "";
       position: absolute;
-      top: 19px;
+      top: 28px;
       left: 11%;
       right: 11%;
       height: 3px;
@@ -544,29 +606,54 @@
     }
 
     .quest-medallion {
-      width: 40px;
-      height: 40px;
+      position: relative;
+      width: 60px;
+      height: 76px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+      transition: transform 130ms ease-out, filter 150ms ease-out;
+    }
+
+    .quest-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .medallion-check {
+      position: absolute;
+      right: -2px;
+      bottom: 10px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 35% 30%, #f04856 0%, #b51f2b 72%, #7a1019 100%);
-      border: 3px solid var(--gold);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 0 0 4px var(--bg-main);
-      color: #fff;
-      font-family: var(--font-hud);
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      cursor: pointer;
-      transition: transform 130ms ease-out, background 160ms ease-out;
+      background: linear-gradient(180deg, #3af084 0%, #14a64e 100%);
+      border: 2px solid #0b111a;
+      color: #051c0d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
     }
 
-    .quest-medallion:hover { transform: translateY(-2px); }
-
     .quest-card.is-checked .quest-medallion {
-      background: radial-gradient(circle at 35% 30%, #3af084 0%, #14a64e 78%);
-      border-color: #d6ffe6;
-      color: #051c0d;
+      filter: drop-shadow(0 0 12px rgba(27, 217, 106, 0.65));
+    }
+
+    .quest-card.is-checked .medallion-check {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .quest-box {
@@ -584,9 +671,8 @@
       transition: border-color 150ms ease-out, transform 150ms ease-out;
     }
 
-    .quest-box:hover {
-      border-color: var(--emerald);
-      transform: translateY(-2px);
+    .quest-box-text {
+      width: 100%;
     }
 
     .quest-icon {
@@ -648,7 +734,6 @@
     }
 
     .alt-launcher summary::-webkit-details-marker { display: none; }
-    .alt-launcher summary:hover { background: rgba(255, 255, 255, 0.03); }
 
     .alt-summary-left {
       display: flex;
@@ -699,55 +784,36 @@
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 36px 22px;
-      padding-top: 26px;
+      gap: 46px 22px;
+      padding-top: 34px;
     }
 
     .feature-card {
       position: relative;
-      padding: 46px 24px 24px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(180deg, #1b283b 0%, #121b28 100%);
-      border: 2px solid #485d78;
-      box-shadow: var(--shadow-card);
+      padding: 18px 10px 6px;
+      border: 28px solid transparent;
+      border-image: url("assets/card-frame.webp") 54 fill / 28px / 0 stretch;
+      background: transparent;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5));
       text-align: center;
-      transition: transform 150ms ease-out, border-color 150ms ease-out;
+      transition: transform 150ms ease-out, filter 150ms ease-out;
     }
-
-    .feature-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    /* Gold L-shaped RPG corner brackets matching mockup */
-    .corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: var(--gold);
-      border-style: solid;
-      pointer-events: none;
-    }
-    .corner.tl { top: -3px; left: -3px; border-width: 4px 0 0 4px; border-top-left-radius: 6px; }
-    .corner.tr { top: -3px; right: -3px; border-width: 4px 4px 0 0; border-top-right-radius: 6px; }
-    .corner.bl { bottom: -3px; left: -3px; border-width: 0 0 4px 4px; border-bottom-left-radius: 6px; }
-    .corner.br { bottom: -3px; right: -3px; border-width: 0 4px 4px 0; border-bottom-right-radius: 6px; }
 
     .feature-icon-wrap {
       position: absolute;
-      top: -36px;
+      top: -64px;
       left: 50%;
       transform: translateX(-50%);
-      width: 72px;
-      height: 72px;
+      width: 78px;
+      height: 78px;
       display: grid;
       place-items: center;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
     }
 
     .feature-icon-wrap img {
-      width: 68px;
-      height: 68px;
+      width: 74px;
+      height: 74px;
       object-fit: contain;
     }
 
@@ -875,12 +941,6 @@
       transition: border-color 140ms ease-out, background-color 140ms ease-out;
     }
 
-    .cmd-pill:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(245, 196, 81, 0.08);
-    }
-
     code.inline {
       font-family: var(--font-mono);
       background: rgba(11, 17, 26, 0.85);
@@ -914,7 +974,7 @@
     }
 
     .footer-inner {
-      padding: 22px 20px 30px;
+      padding: 22px 20px calc(30px + env(safe-area-inset-bottom));
       text-align: center;
       background: #080d14;
       font-size: 0.86rem;
@@ -928,7 +988,7 @@
     .toast {
       position: fixed;
       right: 20px;
-      bottom: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       z-index: 60;
       padding: 11px 16px;
       border-radius: var(--radius-sm);
@@ -951,12 +1011,49 @@
       transform: translateY(0);
     }
 
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 960px) {
-      .hero {
-        aspect-ratio: auto;
-        min-height: 560px;
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { color: var(--gold); }
+      .btn-hud-mini:hover { border-color: var(--gold); color: var(--gold); }
+      .quick-jump a:hover { border-color: var(--gold); color: var(--gold); }
+      .btn-emerald:hover { filter: brightness(1.06); }
+      .btn-steel:hover { border-color: #6a8fbe; filter: brightness(1.08); }
+      .btn-gold:hover { filter: brightness(1.06); }
+      .quest-medallion:hover {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 8px 16px rgba(245, 196, 81, 0.45));
       }
+      .quest-box:hover {
+        border-color: var(--emerald);
+        transform: translateY(-2px);
+      }
+      .alt-launcher summary:hover { background: rgba(255, 255, 255, 0.03); }
+      .feature-card:hover {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62)) brightness(1.06);
+      }
+      .cmd-pill:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(245, 196, 81, 0.08);
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1240px) and (min-width: 901px) {
+      .hero { min-height: 500px; }
+      .hero-inner { padding-block: 22px 26px; }
+      .hero-content { max-width: clamp(440px, 46vw, 550px); }
+      .hero-logo { width: min(350px, 32vw); margin-bottom: 10px; }
+      .hero-badge { margin-bottom: 10px; }
+      .hero-lead { font-size: 0.94rem; margin-bottom: 14px; }
+      .hero-cta-row { gap: 10px; margin-bottom: 14px; }
+      .btn-3d { padding: 10px 14px; font-size: 0.82rem; }
+      .ip-console { max-width: 100%; padding: 8px 10px 8px 12px; gap: 8px; flex-wrap: nowrap; }
+      .ip-tag { font-size: 0.72rem; }
+      .ip-value { font-size: clamp(0.76rem, 1.05vw, 0.92rem); white-space: nowrap; }
+    }
+
+    @media (max-width: 960px) {
       .nav-links { display: none; }
       .quest-track {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -966,48 +1063,196 @@
       .manual-grid { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 900px) {
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        aspect-ratio: auto;
+        min-height: 0;
+        max-height: none;
+        background: #0d141e;
+      }
+      .hero::after { display: none; }
+      .hero-bg {
+        position: relative;
+        inset: auto;
+        z-index: 0;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        opacity: 1;
+        overflow: hidden;
+      }
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(13, 20, 30, 0) 68%, rgba(13, 20, 30, 0.65) 88%, #0d141e 100%);
+      }
+      .hero-bg picture,
+      .hero-bg img,
+      .hero-video {
+        object-position: center center;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 3;
+        margin-top: -36px;
+        padding-block: 0 32px;
+      }
+      .hero-content {
+        max-width: 640px;
+        margin-inline: auto;
+        text-align: center;
+      }
+      .hero-logo {
+        width: min(330px, 80%);
+        margin: 0 auto 12px;
+      }
+      .hero-lead {
+        margin-inline: auto;
+        font-size: 0.98rem;
+        margin-bottom: 18px;
+      }
+      .hero-cta-row { justify-content: center; }
+      .ip-console { max-width: 620px; margin-inline: auto; text-align: left; }
+      .auto-update-pill { justify-content: center; }
+      .quick-jump { display: flex; }
+    }
+
     @media (max-width: 720px) {
       .hud-nav-inner {
-        flex-wrap: wrap;
-        gap: 8px 12px;
-        padding: 10px 0;
+        flex-wrap: nowrap;
+        min-height: 56px;
+        gap: 8px;
+        padding-block: 8px;
       }
-      .brand { order: 1; }
-      .nav-actions { order: 2; margin-left: auto; }
-      .nav-actions .nav-ip-hint { display: none; }
-      .nav-center {
-        order: 3;
-        width: 100%;
-      }
+      .brand { gap: 7px; }
+      .brand-icon { width: 32px; height: 32px; }
+      .brand-text span:first-child { font-size: 0.84rem; }
+      .brand-text span:last-child { font-size: 0.78rem; }
+      .nav-actions .nav-ip-hint,
+      .status-meta { display: none; }
+      .nav-center { min-width: 0; }
       .status-pill {
-        width: 100%;
-        justify-content: center;
-        white-space: normal;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        gap: 5px;
+      }
+      .btn-hud-mini {
+        min-height: 38px;
+        padding: 6px 10px;
         font-size: 0.72rem;
-        padding: 4px 10px;
       }
     }
 
     @media (max-width: 640px) {
-      .hero { min-height: 500px; }
-      .hero-bg img { object-position: 74% 30%; opacity: 0.52; }
-      .hero::after {
-        background: linear-gradient(180deg, rgba(11, 17, 26, 0.72) 0%, rgba(11, 17, 26, 0.88) 55%, #0d141e 100%);
+      .section { padding: 42px 0 18px; }
+      .hero-inner { margin-top: -26px; padding-block: 0 26px; }
+      .hero-logo { width: min(280px, 78%); }
+      .hero-badge { font-size: 0.7rem; padding: 4px 10px; }
+      .btn-3d { width: 100%; min-height: 48px; padding: 12px 14px; font-size: 0.88rem; }
+      .ip-console {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
       }
-      .hero-inner { padding: 28px 0 38px; }
-      .btn-3d { width: 100%; }
-      .ip-console { padding: 12px; }
-      .btn-gold { width: 100%; }
-      .quest-track { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: 1fr; gap: 44px; }
+      .ip-console-left {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        text-align: center;
+      }
+      .ip-value {
+        font-size: clamp(0.76rem, 3.5vw, 0.94rem);
+        white-space: nowrap;
+        word-break: normal;
+      }
+      .btn-gold { width: 100%; min-height: 44px; }
+      .auto-update-pill {
+        width: 100%;
+        font-size: 0.78rem;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      .quest-banner h2 {
+        font-size: clamp(0.7rem, 3.1vw, 1.05rem);
+        letter-spacing: 0.03em;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding-top: 30px;
+      }
+      .feature-card {
+        border-width: 22px;
+        border-image-width: 22px;
+        padding: 16px 8px 6px;
+      }
+      .feature-icon-wrap {
+        top: -54px;
+        width: 68px;
+        height: 68px;
+      }
+      .feature-icon-wrap img { width: 64px; height: 64px; }
       .alt-launcher-body { padding-left: 18px; }
-      .keycaps { min-width: 80px; }
+      .hud-panel-body { padding: 10px 14px 14px; }
+      .keycaps { min-width: 84px; }
       .cmd-row { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .cmd-pill { max-width: 100%; white-space: normal; word-break: break-word; }
+      .cmd-pill {
+        min-height: 36px;
+        padding: 6px 11px;
+        max-width: 100%;
+        white-space: normal;
+        word-break: break-word;
+      }
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .quest-track {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .quest-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+      }
+      .quest-medallion {
+        width: 52px;
+        height: 66px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .medallion-check { right: -3px; bottom: 6px; width: 20px; height: 20px; font-size: 0.72rem; }
+      .quest-box {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        text-align: left;
+      }
+      .quest-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .hero-video { display: none; }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
       }
@@ -1032,7 +1277,7 @@
       <div class="nav-center">
         <div class="status-pill" id="server-status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="server-status-text">ONLINE &bull; FABRIC 1.21.1 &bull; v1.0.0</span>
+          <span id="server-status-text"><span id="status-state">ONLINE</span><span class="status-meta"> &bull; FABRIC 1.21.1</span><span> &bull; <span id="status-detail">v1.0.0</span></span></span>
         </div>
         <nav class="nav-links" aria-label="Seções da página">
           <a href="#instalar">Instalar</a>
@@ -1058,16 +1303,34 @@
   <main>
     <!-- FULL-BLEED VOXEL HERO -->
     <section class="hero">
-      <picture class="hero-bg">
-        <source srcset="assets/hero-bg.avif" type="image/avif" />
-        <img
-          src="assets/hero-bg.webp"
-          alt="Cenário Cobblemon com Charizard, Pikachu, Eevee e Centro Pokémon"
+      <div class="hero-bg" aria-hidden="true">
+        <picture>
+          <source srcset="assets/hero-bg.avif" type="image/avif" />
+          <img
+            src="assets/hero-bg.webp"
+            alt=""
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          />
+        </picture>
+        <video
+          class="hero-video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
           width="1600"
           height="900"
-          fetchpriority="high"
-        />
-      </picture>
+          disablepictureinpicture
+          disableremoteplayback
+        >
+          <source src="assets/hero-bg.webm" type="video/webm" />
+          <source src="assets/hero-bg.mp4" type="video/mp4" />
+        </video>
+      </div>
 
       <div class="container hero-inner">
         <div class="hero-content">
@@ -1131,15 +1394,22 @@
       </div>
     </section>
 
+    <nav class="quick-jump" aria-label="Navegação rápida">
+      <a href="#instalar">Instalar</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#atalhos">Atalhos</a>
+      <a href="#comandos">Comandos</a>
+    </nav>
+
     <!-- MISSÃO DE INSTALAÇÃO -->
     <section class="section" id="instalar">
       <div class="container">
         <div class="quest-header">
-          <picture class="quest-crest">
-            <source srcset="assets/crest-mission.avif" type="image/avif" />
-            <img src="assets/crest-mission.webp" alt="" width="256" height="256" loading="lazy" />
-          </picture>
-          <div class="quest-ribbon">
+          <div class="quest-banner">
+            <picture class="quest-banner-art">
+              <source srcset="assets/mission-banner.avif" type="image/avif" />
+              <img src="assets/mission-banner.webp" alt="" width="960" height="389" loading="lazy" />
+            </picture>
             <h2>MISSÃO DE INSTALAÇÃO &mdash; EM 2 MINUTOS</h2>
           </div>
           <p class="section-subtitle">Siga os 4 passos rápidos (clique nos números para marcar seu progresso)</p>
@@ -1147,51 +1417,83 @@
 
         <div class="quest-track">
           <article class="quest-card" data-step="1">
-            <button class="quest-medallion" type="button" aria-label="Marcar passo 01 como concluído" aria-pressed="false">01</button>
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 01 como concluído" aria-pressed="false">
+              <picture>
+                <source srcset="assets/medal-01.avif" type="image/avif" />
+                <img src="assets/medal-01.webp" alt="Passo 01" width="112" height="142" loading="lazy" />
+              </picture>
+              <span class="medallion-check" aria-hidden="true">&#10003;</span>
+            </button>
             <div class="quest-box">
               <picture class="quest-icon">
                 <source srcset="assets/step-01-download.avif" type="image/avif" />
                 <img src="assets/step-01-download.webp" alt="" width="160" height="160" loading="lazy" />
               </picture>
-              <h3>01 &bull; Baixe o Modpack</h3>
-              <p>Clique em <strong>Baixar Modpack (.mrpack)</strong> no topo para salvar o arquivo no seu PC.</p>
-              <span class="quest-chip">221 MB</span>
+              <div class="quest-box-text">
+                <h3>01 &bull; Baixe o Modpack</h3>
+                <p>Clique em <strong>Baixar Modpack (.mrpack)</strong> no topo para salvar o arquivo no seu PC.</p>
+                <span class="quest-chip">221 MB</span>
+              </div>
             </div>
           </article>
 
           <article class="quest-card" data-step="2">
-            <button class="quest-medallion" type="button" aria-label="Marcar passo 02 como concluído" aria-pressed="false">02</button>
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 02 como concluído" aria-pressed="false">
+              <picture>
+                <source srcset="assets/medal-02.avif" type="image/avif" />
+                <img src="assets/medal-02.webp" alt="Passo 02" width="112" height="142" loading="lazy" />
+              </picture>
+              <span class="medallion-check" aria-hidden="true">&#10003;</span>
+            </button>
             <div class="quest-box">
               <picture class="quest-icon">
                 <source srcset="assets/step-02-modrinth.avif" type="image/avif" />
                 <img src="assets/step-02-modrinth.webp" alt="" width="160" height="160" loading="lazy" />
               </picture>
-              <h3>02 &bull; Abra o Modrinth</h3>
-              <p>Instale o <strong>Modrinth App</strong> e faça login com sua conta Microsoft do Minecraft.</p>
+              <div class="quest-box-text">
+                <h3>02 &bull; Abra o Modrinth</h3>
+                <p>Instale o <strong>Modrinth App</strong> e faça login com sua conta Microsoft do Minecraft.</p>
+              </div>
             </div>
           </article>
 
           <article class="quest-card" data-step="3">
-            <button class="quest-medallion" type="button" aria-label="Marcar passo 03 como concluído" aria-pressed="false">03</button>
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 03 como concluído" aria-pressed="false">
+              <picture>
+                <source srcset="assets/medal-03.avif" type="image/avif" />
+                <img src="assets/medal-03.webp" alt="Passo 03" width="112" height="142" loading="lazy" />
+              </picture>
+              <span class="medallion-check" aria-hidden="true">&#10003;</span>
+            </button>
             <div class="quest-box">
               <picture class="quest-icon">
                 <source srcset="assets/step-03-drag.avif" type="image/avif" />
                 <img src="assets/step-03-drag.webp" alt="" width="160" height="160" loading="lazy" />
               </picture>
-              <h3>03 &bull; Arraste o Arquivo</h3>
-              <p>Arraste o <code class="inline">.mrpack</code> direto para dentro da janela do Modrinth App.</p>
+              <div class="quest-box-text">
+                <h3>03 &bull; Arraste o Arquivo</h3>
+                <p>Arraste o <code class="inline">.mrpack</code> direto para dentro da janela do Modrinth App.</p>
+              </div>
             </div>
           </article>
 
           <article class="quest-card" data-step="4">
-            <button class="quest-medallion" type="button" aria-label="Marcar passo 04 como concluído" aria-pressed="false">04</button>
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 04 como concluído" aria-pressed="false">
+              <picture>
+                <source srcset="assets/medal-04.avif" type="image/avif" />
+                <img src="assets/medal-04.webp" alt="Passo 04" width="112" height="142" loading="lazy" />
+              </picture>
+              <span class="medallion-check" aria-hidden="true">&#10003;</span>
+            </button>
             <div class="quest-box">
               <picture class="quest-icon">
                 <source srcset="assets/step-04-ram.avif" type="image/avif" />
                 <img src="assets/step-04-ram.webp" alt="" width="160" height="160" loading="lazy" />
               </picture>
-              <h3>04 &bull; 6 GB de RAM e Play</h3>
-              <p>Deixe <code class="inline">6144 MB</code> de RAM (mín. 4 GB) nas opções, dê Play e entre no servidor já salvo.</p>
+              <div class="quest-box-text">
+                <h3>04 &bull; 6 GB de RAM e Play</h3>
+                <p>Deixe <code class="inline">6144 MB</code> de RAM (mín. 4 GB) nas opções, dê Play e entre no servidor já salvo.</p>
+              </div>
             </div>
           </article>
         </div>
@@ -1227,10 +1529,6 @@
 
         <div class="features-grid">
           <article class="feature-card">
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
             <div class="feature-icon-wrap">
               <picture>
                 <source srcset="assets/icon-pokebola.avif" type="image/avif" />
@@ -1242,10 +1540,6 @@
           </article>
 
           <article class="feature-card">
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
             <div class="feature-icon-wrap">
               <picture>
                 <source srcset="assets/icon-trofeu.avif" type="image/avif" />
@@ -1257,33 +1551,47 @@
           </article>
 
           <article class="feature-card">
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
+            <div class="feature-icon-wrap">
+              <picture>
+                <source srcset="assets/icon-market-stall.avif" type="image/avif" />
+                <img src="assets/icon-market-stall.webp" alt="" width="192" height="192" loading="lazy" />
+              </picture>
+            </div>
+            <h3>Mercado Global &amp; Lojas</h3>
+            <p>Negocie Pokémon e itens no <code class="inline">/gts</code>, use o Wonder Trade <code class="inline">/wt</code> (com Masuda 4x no breeding) e monte sua loja de jogador.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-wrap">
+              <picture>
+                <source srcset="assets/icon-raid-den.avif" type="image/avif" />
+                <img src="assets/icon-raid-den.webp" alt="" width="192" height="192" loading="lazy" />
+              </picture>
+            </div>
+            <h3>Raid Dens, Outbreaks &amp; Caçadas</h3>
+            <p>Encare Raid Dens Tier 1&ndash;7, eventos de Mass Outbreaks, caçadas rotativas <code class="inline">/hunt</code> e Shiny Weekends.</p>
+          </article>
+
+          <article class="feature-card">
             <div class="feature-icon-wrap">
               <picture>
                 <source srcset="assets/icon-moeda.avif" type="image/avif" />
                 <img src="assets/icon-moeda.webp" alt="" width="192" height="192" loading="lazy" />
               </picture>
             </div>
-            <h3>Economia Viva &amp; Trocas</h3>
-            <p>Mercado global <code class="inline">/gts</code>, Wonder Trade <code class="inline">/wt</code> (com Masuda 4x no breeding), lojas de jogadores e fazendas PastureLoot.</p>
+            <h3>Quests, Pokédex &amp; Fazenda</h3>
+            <p>Resgate recompensas progressivas em <code class="inline">/dex rewards</code>, avance nas missões do servidor e produza itens com PastureLoot.</p>
           </article>
 
           <article class="feature-card">
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
             <div class="feature-icon-wrap">
               <picture>
                 <source srcset="assets/icon-voicechat.avif" type="image/avif" />
                 <img src="assets/icon-voicechat.webp" alt="" width="192" height="192" loading="lazy" />
               </picture>
             </div>
-            <h3>Eventos, Raids &amp; Voice Chat</h3>
-            <p>Caçadas rotativas <code class="inline">/hunt</code>, Mass Outbreaks, Raid Dens Tier 1&ndash;7, Shiny Weekends e voz por proximidade no jogo.</p>
+            <h3>Voice Chat &amp; Proteção de Base</h3>
+            <p>Chat de voz por proximidade integrado ao jogo, terrenos protegidos com <code class="inline">/flan menu</code> e até 3 bases em <code class="inline">/sethome</code>.</p>
           </article>
         </div>
       </div>
@@ -1466,7 +1774,6 @@
         const done = savedSteps.has(id);
         card.classList.toggle("is-checked", done);
         btn.setAttribute("aria-pressed", String(done));
-        btn.textContent = done ? "✓" : id.padStart(2, "0");
       };
       sync();
       btn.addEventListener("click", () => {
@@ -1477,20 +1784,54 @@
       });
     });
 
+    // Vídeo em loop do hero com respeito a prefers-reduced-motion e pausa fora da tela
+    const heroVideo = document.getElementById("hero-video");
+    const heroSection = document.querySelector(".hero");
+    if (heroVideo && heroSection) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
+        heroVideo.pause();
+        heroVideo.removeAttribute("autoplay");
+        heroVideo.querySelectorAll("source").forEach((src) => src.remove());
+        heroVideo.load();
+      } else {
+        const revealVideo = () => heroVideo.classList.add("is-ready");
+        if (heroVideo.readyState >= 2) revealVideo();
+        heroVideo.addEventListener("loadeddata", revealVideo, { once: true });
+        heroVideo.addEventListener("playing", revealVideo, { once: true });
+        heroVideo.play().catch(() => {});
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              const visible = entries[0]?.isIntersecting;
+              if (visible) heroVideo.play().catch(() => {});
+              else heroVideo.pause();
+            },
+            { threshold: 0.05 }
+          );
+          io.observe(heroSection);
+        }
+      }
+    }
+
     // Consulta leve de jogadores online sem bloquear o render
     fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`, { mode: "cors" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!data) return;
         const pill = document.getElementById("server-status-pill");
-        const text = document.getElementById("server-status-text");
+        const stateEl = document.getElementById("status-state");
+        const detailEl = document.getElementById("status-detail");
         if (data.online) {
           const on = data.players?.online ?? 0;
           const max = data.players?.max ?? 25;
-          text.textContent = `ONLINE • FABRIC 1.21.1 • ${on}/${max} JOGADORES`;
+          stateEl.textContent = "ONLINE";
+          detailEl.innerHTML = `${on}/${max}<span class="status-meta"> JOGADORES</span>`;
         } else {
           pill.classList.add("is-offline");
-          text.textContent = "OFFLINE NO MOMENTO • FABRIC 1.21.1";
+          stateEl.textContent = "OFFLINE";
+          detailEl.innerHTML = `FABRIC<span class="status-meta"> 1.21.1</span>`;
         }
       })
       .catch(() => {});

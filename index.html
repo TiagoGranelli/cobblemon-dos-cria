@@ -1,401 +1,1493 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cobblemon dos Cria — Modpack &amp; Guia</title>
+  <title>Cobblemon dos Cria — Modpack &amp; Guia Oficial</title>
+  <meta
+    name="description"
+    content="Modpack oficial do servidor Cobblemon dos Cria (COBBLEVERSE 1.8.1 • Fabric 1.21.1) 100% em PT-BR, com Voice Chat, Battle Tower, Ranqueadas e Auto-Update."
+  />
+  <meta name="theme-color" content="#0d141e" />
+  <meta property="og:title" content="Cobblemon dos Cria — Modpack Oficial (v1.0.0)" />
+  <meta
+    property="og:description"
+    content="100% Pokémon (Gen 1 a 9 + Hisui), Voice Chat por proximidade, Battle Tower, Ranqueadas com Team Preview e Auto-Update em PT-BR."
+  />
+  <meta property="og:image" content="https://tiagogranelli.github.io/cobblemon-dos-cria/assets/hero-bg.webp" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preload" as="image" type="image/avif" href="assets/hero-bg.avif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
     :root {
-      --bg: #0f1419;
-      --surface: #171e26;
-      --surface-2: #1e2732;
-      --border: #2a3644;
-      --text: #eef2f6;
-      --muted: #9aa7b8;
-      --accent: #1bd96a;
-      --accent-dark: #139f4d;
+      --bg-deep: #0b111a;
+      --bg-main: #0f1723;
+      --surface-1: #152030;
+      --surface-2: #1b293c;
+      --surface-3: #22334a;
+      --border: #2c405b;
+      --border-strong: #3d5678;
+      --text: #f2f5f9;
+      --muted: #a3b2c6;
+      --emerald: #1bd96a;
+      --emerald-hover: #2ce67a;
+      --emerald-lip: #0f8a42;
       --gold: #f5c451;
-      --blue: #58a6ff;
+      --gold-hover: #ffd36b;
+      --gold-lip: #a57011;
+      --crimson: #d63240;
+      --crimson-dark: #8e1923;
+      --cyan: #58d5ff;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --font-hud: "Chakra Petch", system-ui, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(27, 217, 106, 0.06), transparent 46%),
+        radial-gradient(circle at 80% 38%, rgba(245, 196, 81, 0.04), transparent 40%),
+        linear-gradient(180deg, #0b111a 0%, #0f1723 50%, #0b111a 100%);
       color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .wrap {
-      max-width: 920px;
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 0 20px;
     }
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px;
-      margin-bottom: 22px;
+
+    /* ================= HUD TOPBAR ================= */
+    .hud-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 26, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
+
+    .hud-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-hud);
       font-weight: 700;
+      line-height: 0.95;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--bg);
-      background: var(--gold);
-      padding: 4px 10px;
+    }
+
+    .brand-text span:first-child { font-size: 0.98rem; color: var(--text); }
+    .brand-text span:last-child { font-size: 0.92rem; color: var(--gold); }
+
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      background: rgba(27, 217, 106, 0.14);
+      border: 1px solid rgba(27, 217, 106, 0.45);
+      color: #b7ffcf;
+      font-family: var(--font-hud);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.75rem, 4vw, 2.4rem);
-      line-height: 1.15;
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
     }
-    .lead {
-      margin: 0 0 20px;
+
+    .status-pill.is-offline {
+      background: rgba(214, 50, 64, 0.16);
+      border-color: rgba(214, 50, 64, 0.5);
+      color: #ffd0d5;
+    }
+
+    .status-pill.is-offline .status-dot {
+      background: var(--crimson);
+      box-shadow: 0 0 8px var(--crimson);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-hud);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      font-size: 1.02rem;
     }
-    .cta-row {
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 140ms ease-out;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .btn-hud-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(180deg, #273952 0%, #1b293c 100%);
+      border: 1px solid var(--border-strong);
+      border-bottom: 3px solid #101926;
+      color: var(--text);
+      font-family: var(--font-hud);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 120ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
+    }
+
+    .btn-hud-mini:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-hud-mini:active { transform: translateY(2px); border-bottom-width: 1px; }
+
+    .nav-ip-hint {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(44, 64, 91, 0.7);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 36%;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(11, 17, 26, 0.94) 0%, rgba(11, 17, 26, 0.82) 38%, rgba(11, 17, 26, 0.34) 68%, rgba(11, 17, 26, 0.14) 100%),
+        linear-gradient(180deg, rgba(11, 17, 26, 0.25) 0%, rgba(11, 17, 26, 0.1) 52%, #0d141e 100%);
+    }
+
+    .hero-inner {
+      padding: 46px 0 54px;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-logo {
+      display: block;
+      width: min(440px, 100%);
+      margin-bottom: 14px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+    }
+
+    .hero-logo img {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #dc3745 0%, #a51c27 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-family: var(--font-hud);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 1.08rem;
+      color: #e4ebf4;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      max-width: 530px;
+    }
+
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    .btn {
+
+    .btn-3d {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       padding: 14px 20px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-hud);
+      font-size: 0.96rem;
       font-weight: 700;
-      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       text-decoration: none;
-      border: 1px solid transparent;
       cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 110ms ease-out, filter 140ms ease-out, border-color 140ms ease-out;
+      user-select: none;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #07190e;
+
+    .btn-3d:active {
+      transform: translateY(3px);
     }
-    .btn-primary:hover { background: #27e876; }
-    .btn-secondary {
-      background: var(--surface-2);
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #2be478 0%, #15bd59 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      border-bottom: 5px solid var(--emerald-lip);
+      color: #051c0d;
+      box-shadow: 0 10px 24px rgba(27, 217, 106, 0.25);
+    }
+
+    .btn-emerald:hover { filter: brightness(1.06); }
+    .btn-emerald:active { border-bottom-width: 2px; }
+
+    .btn-size-tag {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold);
+      color: #1c1303;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-steel {
+      background: linear-gradient(180deg, #273952 0%, #1b293c 100%);
+      border-color: #466287;
+      border-bottom: 5px solid #0e1622;
       color: var(--text);
-      border-color: var(--border);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
     }
-    .btn-secondary:hover { border-color: var(--muted); }
-    .ip-box {
+
+    .btn-steel:hover { border-color: #6a8fbe; filter: brightness(1.08); }
+    .btn-steel:active { border-bottom-width: 2px; }
+
+    /* Pokedex IP Console Bar */
+    .ip-console {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+      max-width: 590px;
+      padding: 10px 12px 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 24, 37, 0.92);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
     }
-    .ip-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: block;
+
+    .ip-console-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
     }
-    .ip-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1rem;
-      color: var(--gold);
+
+    .ip-tag {
+      font-family: var(--font-hud);
+      font-size: 0.8rem;
       font-weight: 700;
-      word-break: break-all;
-    }
-    .copy-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .note {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-left: 3px solid var(--accent);
-      background: rgba(27, 217, 106, 0.08);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.94rem;
-    }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.25rem;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-    .step {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .step-num {
-      display: inline-flex;
-      width: 26px;
-      height: 26px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #07190e;
-      font-weight: 800;
-      font-size: 0.85rem;
-      margin-bottom: 8px;
-    }
-    .step h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-    .step p {
-      margin: 0;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      font-size: 0.92rem;
-    }
-    details {
-      margin-top: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--blue);
-    }
-    details p, details ul {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.93rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.84rem;
       text-transform: uppercase;
     }
-    kbd, code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.88em;
-      color: var(--gold);
+
+    .ip-value {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-all;
     }
-    .features {
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffd466 0%, #e7ab2c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-bottom: 4px solid var(--gold-lip);
+      color: #1d1402;
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-gold:active { border-bottom-width: 1px; transform: translateY(3px); }
+
+    .auto-update-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: rgba(16, 48, 35, 0.85);
+      border: 1px solid rgba(27, 217, 106, 0.45);
+      color: #aaf7c6;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .auto-update-pill svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* ================= SECTIONS ================= */
+    .section {
+      padding: 62px 0 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-family: var(--font-hud);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Banner with Crest overlapping */
+    .quest-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .quest-crest {
+      width: 92px;
+      height: 92px;
+      margin-bottom: -18px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+    }
+
+    .quest-ribbon {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 38px 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #1d2d42 0%, #121c2b 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+    }
+
+    .quest-ribbon h2 {
+      margin: 0;
+      font-family: var(--font-hud);
+      font-size: clamp(1.22rem, 2.8vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* ================= QUEST STEPS (01-04) ================= */
+    .quest-track {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .quest-track::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 11%;
+      right: 11%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--emerald) 0%, #3bf58a 50%, var(--emerald) 100%);
+      box-shadow: 0 0 12px rgba(27, 217, 106, 0.55);
+      z-index: 0;
+    }
+
+    .quest-card {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .quest-medallion {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, #f04856 0%, #b51f2b 72%, #7a1019 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 0 0 4px var(--bg-main);
+      color: #fff;
+      font-family: var(--font-hud);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 130ms ease-out, background 160ms ease-out;
+    }
+
+    .quest-medallion:hover { transform: translateY(-2px); }
+
+    .quest-card.is-checked .quest-medallion {
+      background: radial-gradient(circle at 35% 30%, #3af084 0%, #14a64e 78%);
+      border-color: #d6ffe6;
+      color: #051c0d;
+    }
+
+    .quest-box {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border);
+      border-bottom: 4px solid #0b111a;
+      box-shadow: var(--shadow-card);
+      transition: border-color 150ms ease-out, transform 150ms ease-out;
+    }
+
+    .quest-box:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .quest-icon {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .quest-box h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-hud);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quest-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .quest-chip {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 2px 10px;
+      border-radius: 5px;
+      background: rgba(245, 196, 81, 0.16);
+      border: 1px solid rgba(245, 196, 81, 0.55);
+      color: var(--gold);
+      font-family: var(--font-hud);
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Alt Launcher Collapsible */
+    .alt-launcher {
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .alt-launcher summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #d6e4f5;
+      transition: background-color 140ms ease-out;
+    }
+
+    .alt-launcher summary::-webkit-details-marker { display: none; }
+    .alt-launcher summary:hover { background: rgba(255, 255, 255, 0.03); }
+
+    .alt-summary-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .feat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.93rem;
+
+    .info-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(88, 213, 255, 0.18);
+      border: 1px solid rgba(88, 213, 255, 0.55);
+      color: var(--cyan);
+      font-family: var(--font-hud);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
-    .feat strong { display: block; margin-bottom: 4px; color: var(--text); }
-    .feat span { color: var(--muted); }
-    footer {
-      text-align: center;
+
+    .chevron {
+      width: 18px;
+      height: 18px;
       color: var(--muted);
+      transition: transform 160ms ease-out;
+      flex-shrink: 0;
+    }
+
+    .alt-launcher[open] .chevron { transform: rotate(180deg); }
+
+    .alt-launcher-body {
+      padding: 0 18px 18px 50px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(44, 64, 91, 0.55);
+    }
+
+    .alt-launcher-body ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .alt-launcher-body li + li { margin-top: 6px; }
+
+    /* ================= COLLECTIBLE FEATURE CARDS ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 22px;
+      padding-top: 26px;
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 46px 24px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #1b283b 0%, #121b28 100%);
+      border: 2px solid #485d78;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      transition: transform 150ms ease-out, border-color 150ms ease-out;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    /* Gold L-shaped RPG corner brackets matching mockup */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: -3px; left: -3px; border-width: 4px 0 0 4px; border-top-left-radius: 6px; }
+    .corner.tr { top: -3px; right: -3px; border-width: 4px 4px 0 0; border-top-right-radius: 6px; }
+    .corner.bl { bottom: -3px; left: -3px; border-width: 0 0 4px 4px; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: -3px; right: -3px; border-width: 0 4px 4px 0; border-bottom-right-radius: 6px; }
+
+    .feature-icon-wrap {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+    }
+
+    .feature-icon-wrap img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-hud);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 40ch;
+      margin-inline: auto;
+    }
+
+    /* ================= MANUAL DO TREINADOR ================= */
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .hud-panel {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #172334 0%, #101926 100%);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hud-panel-head {
+      padding: 15px 20px;
+      background: linear-gradient(180deg, #213249 0%, #192638 100%);
+      border-bottom: 2px solid var(--border);
+      text-align: center;
+    }
+
+    .hud-panel-head h3 {
+      margin: 0;
+      font-family: var(--font-hud);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .hud-panel-body {
+      padding: 14px 18px 18px;
+    }
+
+    .bind-list, .cmd-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .bind-row, .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(44, 64, 91, 0.45);
+      font-size: 0.91rem;
+    }
+
+    .bind-row:last-child, .cmd-row:last-child { border-bottom: none; }
+
+    .keycaps {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 96px;
+      flex-shrink: 0;
+    }
+
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 27px;
+      padding: 0 7px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #324764 0%, #202f44 100%);
+      border: 1px solid #526f96;
+      border-bottom: 3px solid #101824;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-sep {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .bind-desc, .cmd-desc {
+      color: #d6e0ec;
+    }
+
+    .cmd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(11, 17, 26, 0.75);
+      border: 1px solid rgba(27, 217, 106, 0.35);
+      color: #5ef29d;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 140ms ease-out, background-color 140ms ease-out;
+    }
+
+    .cmd-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245, 196, 81, 0.08);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      background: rgba(11, 17, 26, 0.85);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: var(--gold);
+    }
+
+    /* ================= FOOTER + PIXEL GRASS ================= */
+    .site-footer {
+      margin-top: 46px;
+    }
+
+    .grass-strip {
+      width: 100%;
+      height: 44px;
+      background-color: #362519;
+      background-image: url("assets/grass-divider.webp");
+      background-image: image-set(
+        url("assets/grass-divider.avif") type("image/avif"),
+        url("assets/grass-divider.webp") type("image/webp")
+      );
+      background-repeat: repeat-x;
+      background-position: top left;
+      background-size: auto 44px;
+      image-rendering: pixelated;
+      border-top: 2px solid #2b8e49;
+      border-bottom: 2px solid #18100a;
+    }
+
+    .footer-inner {
+      padding: 22px 20px 30px;
+      text-align: center;
+      background: #080d14;
       font-size: 0.86rem;
-      margin-top: 20px;
+      color: var(--muted);
+    }
+
+    .footer-inner p { margin: 4px 0; }
+    .footer-sub { font-size: 0.76rem; color: #708299; }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: #102b1c;
+      border: 1px solid var(--emerald);
+      color: #d6ffe6;
+      font-family: var(--font-hud);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .quest-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 16px;
+      }
+      .quest-track::before { display: none; }
+      .manual-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .hud-nav-inner {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 10px 0;
+      }
+      .brand { order: 1; }
+      .nav-actions { order: 2; margin-left: auto; }
+      .nav-actions .nav-ip-hint { display: none; }
+      .nav-center {
+        order: 3;
+        width: 100%;
+      }
+      .status-pill {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero { min-height: 500px; }
+      .hero-bg img { object-position: 74% 30%; opacity: 0.52; }
+      .hero::after {
+        background: linear-gradient(180deg, rgba(11, 17, 26, 0.72) 0%, rgba(11, 17, 26, 0.88) 55%, #0d141e 100%);
+      }
+      .hero-inner { padding: 28px 0 38px; }
+      .btn-3d { width: 100%; }
+      .ip-console { padding: 12px; }
+      .btn-gold { width: 100%; }
+      .quest-track { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; gap: 44px; }
+      .alt-launcher-body { padding-left: 18px; }
+      .keycaps { min-width: 80px; }
+      .cmd-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .cmd-pill { max-width: 100%; white-space: normal; word-break: break-word; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="badge">v1.0.0 &bull; Minecraft 1.21.1 Fabric</span>
-      <h1>Cobblemon dos Cria</h1>
-      <p class="lead">
-        Modpack oficial já configurado em Português (BR), com atalhos arrumados, Voice Chat por proximidade, Battle Tower, Team Preview nas Ranqueadas e IP já salvo no Multiplayer.
-      </p>
+  <!-- TOP GAME HUD NAVBAR -->
+  <header class="hud-nav">
+    <div class="container hud-nav-inner">
+      <a class="brand" href="#top">
+        <picture>
+          <source srcset="assets/icon-pokebola.avif" type="image/avif" />
+          <img class="brand-icon" src="assets/icon-pokebola.webp" alt="" width="38" height="38" />
+        </picture>
+        <span class="brand-text">
+          <span>COBBLEMON</span>
+          <span>DOS CRIA</span>
+        </span>
+      </a>
 
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/TiagoGranelli/cobblemon-dos-cria/releases/latest/download/Cobblemon-dos-Cria.mrpack" download>
-          Baixar Modpack (.mrpack)
-        </a>
-        <a class="btn btn-secondary" href="https://modrinth.com/app" target="_blank" rel="noopener">
-          Baixar Modrinth App
-        </a>
+      <div class="nav-center">
+        <div class="status-pill" id="server-status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="server-status-text">ONLINE &bull; FABRIC 1.21.1 &bull; v1.0.0</span>
+        </div>
+        <nav class="nav-links" aria-label="Seções da página">
+          <a href="#instalar">Instalar</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#atalhos">Atalhos</a>
+          <a href="#comandos">Comandos</a>
+        </nav>
       </div>
 
-      <div class="ip-box">
-        <div>
-          <span class="ip-label">IP do Servidor (já vem salvo na lista do Multiplayer)</span>
-          <span class="ip-code" id="server-ip">br-ultra-6.enxadahost.com:10091</span>
-        </div>
-        <button class="copy-btn" type="button" id="copy-ip-btn">Copiar IP</button>
+      <div class="nav-actions">
+        <button class="btn-hud-mini" type="button" data-copy-ip>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          COPIAR IP
+        </button>
+        <span class="nav-ip-hint">br-ultra-6.enxadahost.com:10091</span>
       </div>
-
-      <div class="note">
-        <strong>Auto-Update ativado (AutoModpack):</strong> instalou o <code>.mrpack</code> uma única vez, qualquer mod novo, tradução ou ajuste futuro baixa automaticamente quando você entrar no servidor!
-      </div>
-    </header>
-
-    <section>
-      <h2>Como instalar em 2 minutos (só arrastar pro Modrinth)</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">1</span>
-          <h3>Baixe o Modpack</h3>
-          <p>Clique no botão verde acima para baixar o arquivo <code>Cobblemon-dos-Cria.mrpack</code> no seu PC.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">2</span>
-          <h3>Abra o Modrinth App</h3>
-          <p>Instale o <strong>Modrinth App</strong> (botão ao lado) e entre com sua conta Microsoft do Minecraft.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">3</span>
-          <h3>Arraste o arquivo</h3>
-          <p>Pegue o arquivo <code>Cobblemon-dos-Cria.mrpack</code> da pasta Downloads e <strong>arraste direto para dentro da janela do Modrinth App</strong> (ele cria a instância sozinho).</p>
-        </div>
-        <div class="step">
-          <span class="step-num">4</span>
-          <h3>Coloque 6 GB de RAM</h3>
-          <p>Nas configurações da instância, deixe <code>6144 MB</code> (6 GB) de RAM (mín. 4 GB), clique em <strong>Play</strong> e entre no servidor salvo em Multijogador.</p>
-        </div>
-      </div>
-
-      <details>
-        <summary>Não tem conta original? (Como usar no Prism Launcher ou SKLauncher)</summary>
-        <ul>
-          <li>O servidor usa <code>online-mode=false</code> com senha dentro do jogo (<code>/register</code> e <code>/login</code>), então amigos sem conta original também jogam normalmente.</li>
-          <li><strong>No Prism Launcher (recomendado):</strong> clique em <em>Adicionar Instância</em> &rarr; <em>Importar</em> &rarr; escolha o <code>Cobblemon-dos-Cria.mrpack</code> (ou só arraste o arquivo pra janela do Prism).</li>
-          <li><strong>No SKLauncher:</strong> baixe o mesmo <code>Cobblemon-dos-Cria.mrpack</code> e importe via gerenciador de modpacks/instância Fabric <code>1.21.1</code> (Loader <code>0.19.5</code>), alocando 6 GB de RAM.</li>
-        </ul>
-      </details>
-    </section>
-
-    <section>
-      <h2>O que tem no servidor</h2>
-      <div class="features">
-        <div class="feat">
-          <strong>100% Pokémon, Todas as Gerações</strong>
-          <span>Mobs vanilla e fome desativados, com iniciais de todas as gerações liberados e mega evoluções (inclusive várias Megas por batalha).</span>
-        </div>
-        <div class="feat">
-          <strong>Ginásios, Ligas &amp; Battle Tower</strong>
-          <span>Rotas de Kanto, Johto, Hoenn e Sinnoh + Battle Tower solo/co-op com loja de BP + Liga Ranqueada com Team Preview.</span>
-        </div>
-        <div class="feat">
-          <strong>Economia Viva &amp; Trocas</strong>
-          <span>Mercado <code>/gts</code>, <code>/wt</code> (Wonder Trade com Masuda 4x no breeding), lojas de jogadores e fazendas <code>PastureLoot</code>.</span>
-        </div>
-        <div class="feat">
-          <strong>Eventos, Raids &amp; Voice Chat</strong>
-          <span>Caçadas rotativas <code>/hunt</code>, Mass Outbreaks, Raid Dens Tier 1–7, Shiny Weekends e voz por proximidade no jogo.</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-2">
-      <section>
-        <h2>Atalhos de Teclado Padrão</h2>
-        <table>
-          <thead>
-            <tr><th>Tecla</th><th>Ação</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><kbd>R</kbd></td><td>Soltar / recolher Pokémon da equipe</td></tr>
-            <tr><td><kbd>C</kbd></td><td>Abrir Sumário do Pokémon selecionado</td></tr>
-            <tr><td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Trocar slot ativo na equipe</td></tr>
-            <tr><td><kbd>G</kbd></td><td>Iniciar batalha (Fight or Flight)</td></tr>
-            <tr><td><kbd>P</kbd> / <kbd>V</kbd></td><td>Abrir PC portátil / Desmontar</td></tr>
-            <tr><td><kbd>M</kbd> / <kbd>N</kbd></td><td>Mapa Mundial / Waypoints</td></tr>
-            <tr><td><kbd>X</kbd> / <kbd>Z</kbd></td><td>Ampliar Minimapa / Zoom</td></tr>
-            <tr><td><kbd>B</kbd></td><td>Abrir Mochila (Sophisticated Backpacks)</td></tr>
-            <tr><td><kbd>O</kbd></td><td>Configurações do Voice Chat</td></tr>
-            <tr><td><kbd>U</kbd> / <kbd>Caps Lock</kbd></td><td>Mutar microfone / Push-to-Talk</td></tr>
-            <tr><td><kbd>F6</kbd> / <kbd>F7</kbd></td><td>Aceitar / Recusar convite de Raid Den</td></tr>
-            <tr><td><kbd>K</kbd> / <kbd>L</kbd></td><td>Ativar Shaders / Tela de Conquistas (Quests)</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>Comandos Úteis no Chat</h2>
-        <table>
-          <thead>
-            <tr><th>Comando</th><th>O que faz</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>/register &lt;senha&gt; &lt;senha&gt;</code></td><td>Cria sua senha no 1&ordm; acesso (depois use <code>/login &lt;senha&gt;</code>)</td></tr>
-            <tr><td><code>/hunt</code></td><td>Vê os 5 Pokémon da Caçada Global rotativa</td></tr>
-            <tr><td><code>/gts</code></td><td>Mercado global de Pokémon e itens entre players</td></tr>
-            <tr><td><code>/wt</code></td><td>Wonder Trade: troque um Pokémon por outro aleatório</td></tr>
-            <tr><td><code>/rank</code></td><td>Menu das batalhas Ranqueadas e placar da temporada</td></tr>
-            <tr><td><code>/dex rewards</code></td><td>Resgata prêmios por progresso na Pokédex, Shiny e Lendas</td></tr>
-            <tr><td><code>/outbreak info</code></td><td>Mostra detalhes do Mass Outbreak ativo ou próximo</td></tr>
-            <tr><td><code>/flan menu</code></td><td>Gerencia seu terreno protegido (ou marque com Enxada Dourada)</td></tr>
-            <tr><td><code>/sethome &lt;nome&gt;</code> / <code>/home</code></td><td>Salva e teleporta para até 3 casas</td></tr>
-            <tr><td><code>/tpa &lt;nick&gt;</code> / <code>/back</code></td><td>Pede teleporte para amigo / volta ao ponto anterior</td></tr>
-            <tr><td><code>/rtp</code></td><td>Teleporta para um bioma aleatório no mapa (24k &times; 24k)</td></tr>
-          </tbody>
-        </table>
-      </section>
     </div>
+  </header>
 
-    <footer>
-      Cobblemon dos Cria &bull; Baseado em COBBLEVERSE 1.8.1 (Fabric 1.21.1)
-    </footer>
-  </div>
+  <main>
+    <!-- FULL-BLEED VOXEL HERO -->
+    <section class="hero">
+      <picture class="hero-bg">
+        <source srcset="assets/hero-bg.avif" type="image/avif" />
+        <img
+          src="assets/hero-bg.webp"
+          alt="Cenário Cobblemon com Charizard, Pikachu, Eevee e Centro Pokémon"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </picture>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <picture class="hero-logo">
+            <source srcset="assets/logo.avif" type="image/avif" />
+            <img
+              src="assets/logo.webp"
+              alt="Cobblemon dos Cria"
+              width="840"
+              height="279"
+              fetchpriority="high"
+            />
+          </picture>
+
+          <div class="hero-badge">v1.0.0 &bull; 100% PT-BR &bull; TODAS AS GERAÇÕES</div>
+
+          <p class="hero-lead">
+            100% Pokémon, Voice Chat por proximidade, Battle Tower, Ranqueadas com Team Preview e Auto-Update integrado.
+          </p>
+
+          <div class="hero-cta-row">
+            <a
+              class="btn-3d btn-emerald"
+              href="https://github.com/TiagoGranelli/cobblemon-dos-cria/releases/latest/download/Cobblemon-dos-Cria.mrpack"
+              download
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              BAIXAR MODPACK (.MRPACK)
+              <span class="btn-size-tag">221 MB</span>
+            </a>
+
+            <a class="btn-3d btn-steel" href="https://modrinth.com/app" target="_blank" rel="noopener">
+              BAIXAR MODRINTH APP
+            </a>
+          </div>
+
+          <div class="ip-console">
+            <div class="ip-console-left">
+              <span class="ip-tag">IP DO SERVIDOR:</span>
+              <span class="ip-value" id="server-ip">br-ultra-6.enxadahost.com:10091</span>
+            </div>
+            <button class="btn-3d btn-gold" type="button" data-copy-ip>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              COPIAR IP
+            </button>
+          </div>
+
+          <div class="auto-update-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Auto-Update ativado: instalou uma vez, o resto atualiza sozinho</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSÃO DE INSTALAÇÃO -->
+    <section class="section" id="instalar">
+      <div class="container">
+        <div class="quest-header">
+          <picture class="quest-crest">
+            <source srcset="assets/crest-mission.avif" type="image/avif" />
+            <img src="assets/crest-mission.webp" alt="" width="256" height="256" loading="lazy" />
+          </picture>
+          <div class="quest-ribbon">
+            <h2>MISSÃO DE INSTALAÇÃO &mdash; EM 2 MINUTOS</h2>
+          </div>
+          <p class="section-subtitle">Siga os 4 passos rápidos (clique nos números para marcar seu progresso)</p>
+        </div>
+
+        <div class="quest-track">
+          <article class="quest-card" data-step="1">
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 01 como concluído" aria-pressed="false">01</button>
+            <div class="quest-box">
+              <picture class="quest-icon">
+                <source srcset="assets/step-01-download.avif" type="image/avif" />
+                <img src="assets/step-01-download.webp" alt="" width="160" height="160" loading="lazy" />
+              </picture>
+              <h3>01 &bull; Baixe o Modpack</h3>
+              <p>Clique em <strong>Baixar Modpack (.mrpack)</strong> no topo para salvar o arquivo no seu PC.</p>
+              <span class="quest-chip">221 MB</span>
+            </div>
+          </article>
+
+          <article class="quest-card" data-step="2">
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 02 como concluído" aria-pressed="false">02</button>
+            <div class="quest-box">
+              <picture class="quest-icon">
+                <source srcset="assets/step-02-modrinth.avif" type="image/avif" />
+                <img src="assets/step-02-modrinth.webp" alt="" width="160" height="160" loading="lazy" />
+              </picture>
+              <h3>02 &bull; Abra o Modrinth</h3>
+              <p>Instale o <strong>Modrinth App</strong> e faça login com sua conta Microsoft do Minecraft.</p>
+            </div>
+          </article>
+
+          <article class="quest-card" data-step="3">
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 03 como concluído" aria-pressed="false">03</button>
+            <div class="quest-box">
+              <picture class="quest-icon">
+                <source srcset="assets/step-03-drag.avif" type="image/avif" />
+                <img src="assets/step-03-drag.webp" alt="" width="160" height="160" loading="lazy" />
+              </picture>
+              <h3>03 &bull; Arraste o Arquivo</h3>
+              <p>Arraste o <code class="inline">.mrpack</code> direto para dentro da janela do Modrinth App.</p>
+            </div>
+          </article>
+
+          <article class="quest-card" data-step="4">
+            <button class="quest-medallion" type="button" aria-label="Marcar passo 04 como concluído" aria-pressed="false">04</button>
+            <div class="quest-box">
+              <picture class="quest-icon">
+                <source srcset="assets/step-04-ram.avif" type="image/avif" />
+                <img src="assets/step-04-ram.webp" alt="" width="160" height="160" loading="lazy" />
+              </picture>
+              <h3>04 &bull; 6 GB de RAM e Play</h3>
+              <p>Deixe <code class="inline">6144 MB</code> de RAM (mín. 4 GB) nas opções, dê Play e entre no servidor já salvo.</p>
+            </div>
+          </article>
+        </div>
+
+        <details class="alt-launcher">
+          <summary>
+            <span class="alt-summary-left">
+              <span class="info-badge" aria-hidden="true">i</span>
+              <span>Não tem conta original? Ver guia Prism Launcher / SKLauncher (<code class="inline">/register</code>)</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <div class="alt-launcher-body">
+            <ul>
+              <li>O servidor usa <code class="inline">online-mode=false</code> com senha dentro do jogo (<code class="inline">/register &lt;senha&gt; &lt;senha&gt;</code> no 1&ordm; acesso e <code class="inline">/login &lt;senha&gt;</code> nos seguintes), então todo mundo joga junto normalmente.</li>
+              <li><strong>Prism Launcher (recomendado):</strong> clique em <em>Adicionar Instância</em> &rarr; <em>Importar</em> &rarr; selecione o <code class="inline">Cobblemon-dos-Cria.mrpack</code> (ou arraste o arquivo pra janela do Prism).</li>
+              <li><strong>SKLauncher:</strong> importe o mesmo <code class="inline">Cobblemon-dos-Cria.mrpack</code> como modpack/instância Fabric <code class="inline">1.21.1</code> (Loader <code class="inline">0.19.5</code>) e aloque <code class="inline">6144 MB</code> de RAM.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- O QUE TE ESPERA NO SERVIDOR -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">O QUE TE ESPERA NO SERVIDOR</h2>
+          <p class="section-subtitle">COBBLEVERSE 1.8.1 ajustado à mão, balanceado e 100% em Português (BR)</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="feature-icon-wrap">
+              <picture>
+                <source srcset="assets/icon-pokebola.avif" type="image/avif" />
+                <img src="assets/icon-pokebola.webp" alt="" width="192" height="192" loading="lazy" />
+              </picture>
+            </div>
+            <h3>100% Pokémon &bull; Gen 1 a 9 + Hisui</h3>
+            <p>Mobs vanilla e fome desativados, iniciais de todas as gerações liberados e múltiplas Megas por batalha.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="feature-icon-wrap">
+              <picture>
+                <source srcset="assets/icon-trofeu.avif" type="image/avif" />
+                <img src="assets/icon-trofeu.webp" alt="" width="192" height="192" loading="lazy" />
+              </picture>
+            </div>
+            <h3>Ginásios, Ligas &amp; Battle Tower</h3>
+            <p>Rotas de Kanto, Johto, Hoenn e Sinnoh + Battle Tower solo/co-op com loja de BP e Ranqueadas com Team Preview.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="feature-icon-wrap">
+              <picture>
+                <source srcset="assets/icon-moeda.avif" type="image/avif" />
+                <img src="assets/icon-moeda.webp" alt="" width="192" height="192" loading="lazy" />
+              </picture>
+            </div>
+            <h3>Economia Viva &amp; Trocas</h3>
+            <p>Mercado global <code class="inline">/gts</code>, Wonder Trade <code class="inline">/wt</code> (com Masuda 4x no breeding), lojas de jogadores e fazendas PastureLoot.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="feature-icon-wrap">
+              <picture>
+                <source srcset="assets/icon-voicechat.avif" type="image/avif" />
+                <img src="assets/icon-voicechat.webp" alt="" width="192" height="192" loading="lazy" />
+              </picture>
+            </div>
+            <h3>Eventos, Raids &amp; Voice Chat</h3>
+            <p>Caçadas rotativas <code class="inline">/hunt</code>, Mass Outbreaks, Raid Dens Tier 1&ndash;7, Shiny Weekends e voz por proximidade no jogo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANUAL DO TREINADOR -->
+    <section class="section" id="atalhos">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">MANUAL DO TREINADOR &mdash; ATALHOS &amp; COMANDOS</h2>
+          <p class="section-subtitle">Controles já pré-configurados pro teclado ABNT2 (clique em qualquer comando para copiar)</p>
+        </div>
+
+        <div class="manual-grid">
+          <section class="hud-panel" aria-labelledby="titulo-atalhos">
+            <div class="hud-panel-head">
+              <h3 id="titulo-atalhos">ATALHOS DE TECLADO</h3>
+            </div>
+            <div class="hud-panel-body">
+              <ul class="bind-list">
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">R</kbd></span>
+                  <span class="bind-desc">Soltar / recolher Pokémon da equipe</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">C</kbd></span>
+                  <span class="bind-desc">Abrir Sumário do Pokémon selecionado</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">&uarr;</kbd><span class="key-sep">/</span><kbd class="keycap">&darr;</kbd></span>
+                  <span class="bind-desc">Trocar slot ativo na equipe</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">G</kbd></span>
+                  <span class="bind-desc">Iniciar batalha rápida (Fight or Flight)</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">P</kbd><span class="key-sep">/</span><kbd class="keycap">V</kbd></span>
+                  <span class="bind-desc">Abrir PC portátil / Desmontar Pokémon</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">M</kbd><span class="key-sep">/</span><kbd class="keycap">N</kbd></span>
+                  <span class="bind-desc">Mapa Mundial / Criar Waypoint</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">X</kbd><span class="key-sep">/</span><kbd class="keycap">Z</kbd></span>
+                  <span class="bind-desc">Ampliar Minimapa / Dar Zoom</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">B</kbd></span>
+                  <span class="bind-desc">Abrir Mochila (Sophisticated Backpacks)</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">O</kbd></span>
+                  <span class="bind-desc">Configurações do Voice Chat</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">U</kbd><span class="key-sep">/</span><kbd class="keycap">CAPS</kbd></span>
+                  <span class="bind-desc">Mutar microfone / Push-to-Talk</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">F6</kbd><span class="key-sep">/</span><kbd class="keycap">F7</kbd></span>
+                  <span class="bind-desc">Aceitar / Recusar convite de Raid Den</span>
+                </li>
+                <li class="bind-row">
+                  <span class="keycaps"><kbd class="keycap">K</kbd><span class="key-sep">/</span><kbd class="keycap">L</kbd></span>
+                  <span class="bind-desc">Ativar Shaders / Tela de Missões (Quests)</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="hud-panel" id="comandos" aria-labelledby="titulo-comandos">
+            <div class="hud-panel-head">
+              <h3 id="titulo-comandos">COMANDOS NO CHAT</h3>
+            </div>
+            <div class="hud-panel-body">
+              <ul class="cmd-list">
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/register ">/register &lt;senha&gt; &lt;senha&gt;</button>
+                  <span class="cmd-desc">Cria sua senha no 1&ordm; acesso (depois use <code class="inline">/login</code>)</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/hunt">/hunt</button>
+                  <span class="cmd-desc">Mostra os 5 alvos da Caçada Global (recompensa C$ e itens)</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/gts">/gts</button>
+                  <span class="cmd-desc">Mercado global de Pokémon e itens entre jogadores</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/wt">/wt</button>
+                  <span class="cmd-desc">Wonder Trade: troque um Pokémon por outro aleatório</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/rank">/rank</button>
+                  <span class="cmd-desc">Menu das batalhas Ranqueadas e placar da temporada</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/dex rewards">/dex rewards</button>
+                  <span class="cmd-desc">Resgata prêmios por progresso na Pokédex, Shiny e Lendas</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/outbreak info">/outbreak info</button>
+                  <span class="cmd-desc">Mostra informações do Mass Outbreak ativo ou próximo</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/flan menu">/flan menu</button>
+                  <span class="cmd-desc">Gerencia seu terreno protegido (ou marque com Enxada Dourada)</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/home">/sethome &bull; /home</button>
+                  <span class="cmd-desc">Salva e teleporta para até 3 bases pessoais</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/tpa ">/tpa &lt;nick&gt; &bull; /back</button>
+                  <span class="cmd-desc">Pede teleporte para amigo ou volta ao ponto anterior</span>
+                </li>
+                <li class="cmd-row">
+                  <button class="cmd-pill" type="button" data-copy="/rtp">/rtp</button>
+                  <span class="cmd-desc">Teleporta para um bioma aleatório no mapa (24k &times; 24k)</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grass-strip" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p><strong>Cobblemon dos Cria</strong> &bull; Baseado em COBBLEVERSE 1.8.1 (Minecraft 1.21.1 Fabric 0.19.5) &bull; Servidor Oficial</p>
+      <p class="footer-sub">Projeto da comunidade sem fins lucrativos. Não afiliado à Mojang Studios ou Nintendo.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const copyBtn = document.getElementById("copy-ip-btn");
-    const ipText = document.getElementById("server-ip").textContent.trim();
-    copyBtn.addEventListener("click", async () => {
+    const SERVER_IP = "br-ultra-6.enxadahost.com:10091";
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
+    }
+
+    async function copyText(text, label) {
       try {
-        await navigator.clipboard.writeText(ipText);
-        copyBtn.textContent = "IP copiado!";
-        setTimeout(() => { copyBtn.textContent = "Copiar IP"; }, 2000);
+        await navigator.clipboard.writeText(text);
+        showToast(label);
       } catch {
-        window.prompt("Copie o IP do servidor:", ipText);
+        window.prompt("Copie o texto abaixo:", text);
       }
+    }
+
+    document.querySelectorAll("[data-copy-ip]").forEach((btn) => {
+      btn.addEventListener("click", () => copyText(SERVER_IP, "IP copiado: " + SERVER_IP));
     });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-copy");
+        copyText(val, "Comando copiado: " + val.trim());
+      });
+    });
+
+    // Checklist interativo dos passos de instalação (salvo localmente)
+    const STEP_STORAGE = "cdc_install_steps_v1";
+    const savedSteps = new Set(JSON.parse(localStorage.getItem(STEP_STORAGE) || "[]"));
+    document.querySelectorAll(".quest-card").forEach((card) => {
+      const id = card.getAttribute("data-step");
+      const btn = card.querySelector(".quest-medallion");
+      const sync = () => {
+        const done = savedSteps.has(id);
+        card.classList.toggle("is-checked", done);
+        btn.setAttribute("aria-pressed", String(done));
+        btn.textContent = done ? "✓" : id.padStart(2, "0");
+      };
+      sync();
+      btn.addEventListener("click", () => {
+        if (savedSteps.has(id)) savedSteps.delete(id);
+        else savedSteps.add(id);
+        localStorage.setItem(STEP_STORAGE, JSON.stringify([...savedSteps]));
+        sync();
+      });
+    });
+
+    // Consulta leve de jogadores online sem bloquear o render
+    fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`, { mode: "cors" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const pill = document.getElementById("server-status-pill");
+        const text = document.getElementById("server-status-text");
+        if (data.online) {
+          const on = data.players?.online ?? 0;
+          const max = data.players?.max ?? 25;
+          text.textContent = `ONLINE • FABRIC 1.21.1 • ${on}/${max} JOGADORES`;
+        } else {
+          pill.classList.add("is-offline");
+          text.textContent = "OFFLINE NO MOMENTO • FABRIC 1.21.1";
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>

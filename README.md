@@ -1,26 +1,14 @@
 # Cobblemon dos Cria — Modpack & Site de Download
 
-Site estático (GitHub Pages) + guia rápido para baixar o modpack `Cobblemon-dos-Cria.mrpack`.
+Site estático e guia rápido de instalação do modpack oficial **`Cobblemon-dos-Cria.mrpack`** (baseado em COBBLEVERSE 1.8.1 para Minecraft 1.21.1 / Fabric 0.19.5).
 
-- **Página do servidor:** `https://tiagogranelli.github.io/cobblemon-dos-cria/`
-- **Download direto do release:** `https://github.com/TiagoGranelli/cobblemon-dos-cria/releases/latest/download/Cobblemon-dos-Cria.mrpack`
+- **Página do servidor:** <https://tiagogranelli.github.io/cobblemon-dos-cria/>
+- **Download direto (último release):** <https://github.com/TiagoGranelli/cobblemon-dos-cria/releases/latest/download/Cobblemon-dos-Cria.mrpack>
 - **IP do servidor:** `br-ultra-6.enxadahost.com:10091`
 
-## Como publicar (quando autorizado)
+## Instalação rápida (3 passos)
 
-```bash
-cd /home/tiago/Projects/Github/cobblemon-dos-cria
+1. Baixe o arquivo [`Cobblemon-dos-Cria.mrpack`](https://github.com/TiagoGranelli/cobblemon-dos-cria/releases/latest/download/Cobblemon-dos-Cria.mrpack).
+2. Abra o **Modrinth App** (ou **Prism Launcher**) e **arraste o `.mrpack` para dentro da janela** para criar a instância automaticamente (ou crie uma instância Fabric `1.21.1` / `0.19.5` no SKLauncher).
+3. Aloque **6 GB de RAM (`6144 MB`)**, clique em **Play** e entre no servidor **Cobblemon dos Cria** já salvo em Multijogador.
 
-# 1. Criar o repositório público e enviar a branch main
-gh repo create TiagoGranelli/cobblemon-dos-cria --public --source=. --remote=origin --push
-
-# 2. Publicar o Release v1.0.0 com os .mrpack gerados em cobblemon-server/dist/
-gh release create v1.0.0 \
-  ../cobblemon-server/dist/Cobblemon-dos-Cria.mrpack \
-  ../cobblemon-server/dist/Cobblemon-dos-Cria-1.0.0.mrpack \
-  --title "Cobblemon dos Cria v1.0.0" \
-  --notes "Baseado em COBBLEVERSE 1.8.1 (1.21.1 Fabric) + Simple Voice Chat + Battle Tower + Team Preview + PT-BR + AutoModpack."
-
-# 3. Ativar GitHub Pages na branch main (pasta raiz /)
-gh api repos/TiagoGranelli/cobblemon-dos-cria/pages -X POST -f source[branch]=main -f source[path]=/
-```
